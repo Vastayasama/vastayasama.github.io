@@ -62,11 +62,12 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margi
 
 .intro{max-width:60ch;margin-top:18px;font-size:clamp(18px,1.6vw,21px)} .auto{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 48px;margin-top:44px;align-items:stretch}
 .lista{display:flex;flex-direction:column} .lista button{flex:1;min-height:46px;text-align:left;font:inherit;font-weight:700;font-size:18px;color:var(--t);background:none;border:0;border-top:2px solid var(--t);padding:8px 14px;cursor:pointer;transition:padding .2s,background-color .2s} .lista button:hover{padding-left:22px} .lista button[aria-pressed=true]{background:var(--r);color:#fff;padding-left:22px}
-.mesa{background:var(--t);color:var(--b);padding:clamp(20px,3vw,36px);overflow:hidden;display:flex;flex-direction:column;align-items:flex-start} .mesa .btn{background:var(--r);border-color:var(--r);margin-top:22px} .fase{font-weight:800;font-size:20px} .mesa h3+p{margin-top:8px;min-height:4.6em}
-.hojas{width:100%;display:grid;gap:12px;margin:22px 0 28px} .hojas div{background:#fff;color:var(--t);min-height:58px;padding:0 18px;display:flex;align-items:center;font-weight:700;font-size:clamp(15px,1.5vw,19px);line-height:1.2;border-left:10px solid var(--r);transition:transform .7s cubic-bezier(.2,.9,.25,1.1),background-color .4s;overflow-wrap:anywhere}
-.hojas.lio div{background:var(--p);border-color:var(--p)} .hojas.lio div{width:62%} .hojas.lio div:nth-child(1){transform:translate(4%,6px) rotate(-5deg)} .hojas.lio div:nth-child(2){transform:translate(52%,-4px) rotate(4deg)} .hojas.lio div:nth-child(3){transform:translate(12%,4px) rotate(3deg)} .hojas.lio div:nth-child(4){transform:translate(46%,-4px) rotate(-4deg)} .hojas div:nth-child(2){transition-delay:.09s} .hojas div:nth-child(3){transition-delay:.18s} .hojas div:nth-child(4){transition-delay:.27s}
-.hojas div{width:100%} .mesa .btn.b{background:none;border-color:#fff;color:#fff}
-.lista button{position:relative;overflow:hidden} .lista button::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--t);transform:scaleX(0);transform-origin:left} .auto.sigue .lista button[aria-pressed=true]::after{animation:turno 5.5s linear forwards} @keyframes turno{to{transform:none}}
+.mesa{background:var(--t);color:var(--b);padding:clamp(20px,3vw,36px);overflow:hidden;display:flex;flex-direction:column;align-items:flex-start} .mesa .btn{background:var(--r);border-color:var(--r);margin-top:22px} .mesa h3+p{margin-top:8px;min-height:4.6em}
+.mesa canvas{width:100%;height:auto;aspect-ratio:720/410} .mesa small{color:#d8cccc;margin-top:18px;font-size:14px}
+.pasos{list-style:none;margin:20px 0 24px;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px} .pasos li{border-top:4px solid #5a4a4a;padding-top:9px;font-weight:700;font-size:15px;line-height:1.25;color:#b9abab;transition:color .3s,border-color .3s} .pasos li.ya{border-color:var(--r);color:#fff}
+@media(max-width:820px){.mesa{padding:14px 14px 22px}.pasos li{font-size:14px}}
+.mesa .btn.b{background:none;border-color:#fff;color:#fff}
+.lista button{position:relative;overflow:hidden} .lista button::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--t);transform:scaleX(0);transform-origin:left} .lista button[aria-pressed=true]::after{transform:scaleX(var(--q,0))}
 .avance{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--b);transform:scaleX(0);transform-origin:left}
 .btn[hidden]{display:none} main{overflow-x:clip}
 .tachon li{white-space:nowrap;font-size:min(7.3vw,104px);font-weight:900;font-stretch:115%;line-height:1.12;letter-spacing:-.03em} .tachon span{position:relative;display:inline-block;color:color-mix(in srgb,var(--t) calc(100% - var(--p1,1)*62%),#fff)} .tachon span::after{content:"";position:absolute;left:-1.5%;top:52%;width:103%;height:.13em;background:var(--r);transform:scaleX(var(--p1,1));transform-origin:left}
@@ -139,10 +140,10 @@ header .btn{min-height:44px;padding:0 18px;font-size:16px;background-color:var(-
 
 <section class="band proy" id="automatizaciones">
   <div class="in"><h2>Diez tareas que ya se hacen solas</h2>
-    <p class="intro">Elige una y mira el antes y el después. Son programas míos que ya funcionan; los adapto a tus archivos y a tu forma de trabajar.</p>
+    <p class="intro">Elige una y mira cómo trabaja. Son programas míos que ya funcionan; los adapto a tus archivos y a tu forma de trabajar.</p>
     <div class="auto"><div class="lista" id="lista"></div>
-      <div class="mesa"><p class="fase" id="fase"></p><div class="hojas" id="hojas" aria-hidden="true"></div>
-        <div aria-live="polite"><h3 id="aTit"></h3><p id="aTxt"></p></div><div class="acc"><button class="btn" id="otra">Ver otra vez</button><button class="btn b" id="pausa">Pausar</button></div></div></div>
+      <div class="mesa"><canvas id="escena" role="img"></canvas><ol class="pasos" id="pasos"></ol>
+        <div aria-live="polite"><h3 id="aTit"></h3><p id="aTxt"></p></div><div class="acc"><button class="btn" id="otra">Ver otra vez</button><button class="btn b" id="pausa">Pausar</button></div><small>Personas, negocios y cantidades de ejemplo.</small></div></div>
     <a class="btn" style="margin-top:32px" target="_blank" rel="noopener" href="https://github.com/Vastayasama/automatizaciones-claude">Ver el código en GitHub</a>
     <h3 class="sub">¿La tuya no está? También se puede automatizar</h3>
     <ul class="ideas"><li><b>Ventas</b>Registrar pedidos, dar seguimiento a clientes y avisar qué cotización está por vencer.</li><li><b>Inventario</b>Actualizar existencias y avisarte antes de que se acabe un producto.</li><li><b>Cobranza</b>Saber quién debe, cuánto y desde cuándo, con el recordatorio ya redactado.</li><li><b>Documentos</b>Llenar contratos, recibos y constancias desde una sola lista.</li><li><b>Datos</b>Juntar varios Excel en uno, limpiar duplicados y detectar errores.</li><li><b>Reportes</b>Tener el resumen del día listo antes de que abras.</li></ul>
@@ -230,6 +231,244 @@ const escenaSVG = (t, o) => hojas(t, o).sort((a, b) => a.m - b.m).map((h) => hoj
 
 if (typeof module !== "undefined") module.exports = { C, IA, hojas, escenaSVG, iaSVG };
 </script>
+<script>// Diez escenas, una por automatización. Cada una es una función pura del tiempo: dibuja(t).
+// Los datos salen de los ejemplos ficticios del repositorio automatizaciones-claude.
+// W es el ancho lógico (720 en computadora, 400 en celular) y H el alto.
+const ESCENAS = (() => {
+  let g, W, H, n; // n: pantalla angosta
+  const R = "#e3262e", S = "#b5141c", T = "#1a1010", P = "#ffc9c2", B = "#fff", G = "#8a7d7d", F = "#f4eeed", L = "#e2d8d7";
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const en = (t, a, d = 0.6) => { const x = cl((t - a) / d); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const pop = (t, a, d = 0.45) => { const x = cl((t - a) / d); return x === 0 ? 0 : 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); };
+  const mix = (a, b, p) => a + (b - a) * p;
+  const caja = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const hoja = (x, y, w, h, c = B, s = R) => { if (s) caja(x + 7, y + 7, w, h, s); caja(x, y, w, h, c); };
+  const con = (f, { a = 1, x = 0, y = 0, k = 1, r = 0 } = {}) => { if (a <= 0 || k <= 0) return; g.save(); g.globalAlpha *= a; g.translate(x, y); if (r) g.rotate(r); if (k !== 1) g.scale(k, k); f(); g.restore(); };
+  const tx = (s, x, y, z = 15, { c = T, w = 600, al = "left", max = 0 } = {}) => {
+    g.font = `${w} ${z}px Archivo, "Segoe UI", Arial, sans-serif`; g.fillStyle = c; g.textAlign = al; g.textBaseline = "alphabetic";
+    if (max && g.measureText(s).width > max) { while (s.length > 1 && g.measureText(s + "…").width > max) s = s.slice(0, -1); s = s.trimEnd() + "…"; }
+    g.fillText(s, x, y); return g.measureText(s).width;
+  };
+  const renglones = (s, max, z, w = 600) => { g.font = `${w} ${z}px Archivo, "Segoe UI", Arial, sans-serif`; const o = [""]; for (const p of s.split(" ")) { const q = (o[o.length - 1] + " " + p).trim(); if (g.measureText(q).width > max && o[o.length - 1]) o.push(p); else o[o.length - 1] = q; } return o; };
+  const parrafo = (s, x, y, z, max, op = {}, letras = 1e9) => { for (const r of renglones(s, max, z, op.w)) { if (letras <= 0) break; tx(r.slice(0, letras), x, y, z, op); letras -= r.length + 1; y += z * 1.35; } return y; };
+  const linea = (pts, c, a = 3) => { g.strokeStyle = c; g.lineWidth = a; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+  const palomita = (x, y, k = 1, fondo = T, c = B) => con(() => { g.fillStyle = fondo; g.beginPath(); g.arc(0, 0, 12, 0, 7); g.fill(); linea([[-5, 0.5], [-1.5, 4.5], [5.5, -4]], c, 3); }, { x, y, k });
+  const pesos = (v, d = 2) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const cursor = (x, y, k = 1) => con(() => { g.beginPath(); [[0, 0], [0, 21], [5.5, 16], [9.5, 25], [13.5, 23], [9.5, 14.5], [16.5, 14.5]].forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.closePath(); g.fillStyle = T; g.strokeStyle = B; g.lineWidth = 3; g.lineJoin = "round"; g.stroke(); g.fill(); }, { x, y, k });
+
+  // 1. Archivos sueltos que vuelan a su carpeta
+  const orden = (t) => {
+    const A = [["contrato_renta", "PDF", 0], ["foto_playa", "JPG", 1], ["gastos_enero", "XLSX", 2], ["instalador_editor", "EXE", 3], ["tarea_historia", "DOCX", 0], ["captura_pantalla", "PNG", 1], ["ventas", "CSV", 2]];
+    const C = ["Documentos", "Imágenes", "Hojas de cálculo", "Programas"], col = [R, "#d98a7f", T, "#6f6060"];
+    const fw = n ? 180 : 156, fh = n ? 74 : 104, fx = (i) => (n ? 14 + (i % 2) * 192 : 24 + i * 172), fy = (i) => (n ? 236 + (i >> 1) * 90 : 278);
+    const sale = (i) => 2.3 + i * 0.42, zx = (i) => (n ? [52, 150, 246, 345, 90, 200, 308][i] : [84, 190, 280, 460, 560, 652, 362][i]), zy = (i) => (n ? [62, 58, 64, 60, 172, 168, 173][i] : [78, 150, 66, 150, 72, 150, 190][i]);
+    C.forEach((c, i) => {
+      const lleg = A.map((a, j) => (a[2] === i ? t - sale(j) - 0.55 : -1)).filter((x) => x > 0), golpe = lleg.length ? Math.max(0, 1 - Math.min(...lleg) / 0.3) : 0;
+      con(() => {
+        caja(0, -13, fw * 0.42, 14, P); caja(0, 0, fw, fh, P); caja(0, 0, fw, 5, "#fff6f4");
+        tx(c, 12, n ? 28 : 32, n ? 15 : 16, { w: 800 }); tx("2026-01", 12, n ? 48 : 54, 13, { c: "#6b4a47" });
+        if (lleg.length) { con(() => { caja(-15, -14, 30, 28, R); tx(String(lleg.length), 0, 6, 17, { c: B, w: 900, al: "center" }); }, { x: fw - 25, y: fh - 24, k: 1 + golpe * 0.35 }); }
+      }, { x: fx(i), y: fy(i) + golpe * 7 });
+    });
+    const scan = en(t, 1, 1.1);
+    A.forEach(([nom, ext, d], i) => {
+      const p = en(t, sale(i), 0.6); if (p >= 1) return;
+      const x = mix(zx(i), fx(d) + fw / 2, p), y = mix(zy(i), fy(d) + 14, p) - Math.sin(p * Math.PI) * 50, listo = scan * W > zx(i);
+      con(() => {
+        hoja(-24, -32, 48, 58, B, S); g.fillStyle = L; g.beginPath(); g.moveTo(10, -32); g.lineTo(24, -18); g.lineTo(10, -18); g.fill();
+        caja(-24, -4, 48, 19, col[d]); tx(ext, 0, 10, 12.5, { c: B, w: 900, al: "center" });
+        tx(nom, 0, 44, 12, { c: B, al: "center", max: n ? 92 : 116 });
+        if (listo) con(() => { caja(-38, -13, 76, 21, R); tx(["Documento", "Imagen", "Hoja", "Programa"][d], 0, 2, 12, { c: B, w: 700, al: "center" }); }, { y: -36, k: pop(t, 1 + (zx(i) / W) * 1.1) });
+      }, { x, y, r: Math.sin(i * 7.3) * 0.2 * (1 - scan) + Math.sin(t * 1.6 + i) * 0.025, k: 1 - p * 0.62, a: 1 - cl((p - 0.85) / 0.15) });
+    });
+    if (scan > 0 && scan < 1) caja(scan * W - 2, 14, 4, n ? 196 : 238, R);
+    con(() => { tx("7 archivos en su lugar", 0, 0, n ? 27 : 38, { c: B, w: 900, al: "center" }); tx("¿No te gustó? Se puede deshacer", 0, n ? 30 : 38, n ? 16 : 19, { c: P, al: "center" }); }, { x: W / 2, y: n ? 104 : 128, a: en(t, 5.9, 0.4), k: 0.8 + 0.2 * pop(t, 5.9) });
+  };
+
+  // 2. Facturas leídas una por una y pasadas a una tabla
+  const facturas = (t) => {
+    const D = [["02/03", "Papelería El Lápiz Azul", "$1,234.56"], ["14/03", "Cafetería Monte Claro", "$185.00"], ["25/03", "Ferretería La Tuerca", "$780.00"], ["", "05_escaneada.pdf", "", "Es una imagen"], ["28/03", "Imprenta Dos Tintas", "$1,610.00", "No cuadra"]];
+    const paso = 1.2, px = n ? 112 : 24, py = n ? 10 : 34, pw = n ? 176 : 216, ph = n ? 176 : 314, qx = n ? 14 : 282, qy = n ? 214 : 50, qw = n ? 372 : 414, rh = n ? 31 : 44, z = n ? 13 : 15;
+    const c1 = qx + (n ? 28 : 34), c2 = c1 + (n ? 48 : 62), c3 = qx + qw - 10;
+    hoja(qx, qy, qw, rh * 6 + (n ? 0 : 20), B, null); caja(qx, qy, qw, rh, T === B ? T : "#3a2b2b"); caja(qx, qy, c1 - qx - 8, rh * 6 + (n ? 0 : 20), "#d9cecd");
+    tx("Fecha", c1, qy + rh * 0.64, z, { c: B, w: 800 }); tx("Proveedor", c2, qy + rh * 0.64, z, { c: B, w: 800 }); tx("Total", c3, qy + rh * 0.64, z, { c: B, w: 800, al: "right" });
+    D.forEach((d, i) => {
+      const y = qy + rh * (i + 1), t0 = 0.3 + i * paso, llena = en(t, t0 + 0.72, 0.35), mal = d[3];
+      tx(String(i + 1), qx + (c1 - qx - 8) / 2, y + rh * 0.64, 12, { c: "#6b5a5a", al: "center" }); caja(qx, y + rh - 1, qw, 1, L);
+      if (mal && llena) con(() => caja(c1 - 8, y, (qx + qw - c1 + 8) * llena, rh - 1, R));
+      const c = mal ? B : T, m = c3 - c2 - (n ? 78 : 92);
+      if (llena > 0.95) { tx(d[0], c1, y + rh * 0.64, z, { c }); tx(d[1], c2, y + rh * 0.64, z, { c, max: mal ? (n ? 142 : 178) : m }); if (mal) con(() => tx("REVISAR", c3, y + rh * 0.64, z, { c: B, w: 900, al: "right" }), { a: en(t, t0 + 1, 0.25) }); else tx(d[2], c3, y + rh * 0.64, z, { w: 800, al: "right" }); }
+    });
+    D.forEach((d, i) => {
+      const t0 = 0.3 + i * paso, e = en(t, t0 - 0.3, 0.35), s = i === 4 ? 0 : en(t, t0 + 0.92, 0.32); if (e <= 0 || s >= 1) return;
+      const u = pw / 216, sc = cl((t - t0 - 0.05) / 0.62), borr = i === 3;
+      con(() => {
+        hoja(0, 0, pw, ph, borr ? "#d8cfce" : B, S);
+        if (borr) { for (let k = 0; k < 11; k++) caja(16 * u, (26 + k * (n ? 13 : 24)) , (150 - (k * 37) % 60) * u, n ? 6 : 9, "#b5a9a8"); con(() => tx("¿?", 0, 0, 54 * u, { c: R, w: 900, al: "center" }), { x: pw / 2, y: ph / 2 + 18, a: sc }); }
+        else {
+          tx("FACTURA", 14, n ? 27 : 38, n ? 16 : 22, { w: 900 }); const f = [[d[0] + "/2026", n ? 48 : 76], [d[1], n ? 70 : 112], [d[2], n ? 156 : 280]];
+          for (let k = 0; k < (n ? 3 : 5); k++) { caja(14, (n ? 86 : 138) + k * (n ? 14 : 22), pw * 0.5, n ? 5 : 7, L); caja(pw - 54, (n ? 86 : 138) + k * (n ? 14 : 22), 40, n ? 5 : 7, L); }
+          f.forEach(([s1, y], k) => { const v = sc > (y / ph) * 0.95; if (v) { g.font = `700 ${n ? 13 : 15}px Archivo`; caja(10, y - (n ? 13 : 17), k === 1 ? pw - 20 : Math.min(pw - 20, g.measureText(s1).width + 12), n ? 18 : 24, P); } tx(s1, 14, y, n ? 13 : 15, { w: k === 2 ? 900 : 600, max: pw - 26 }); });
+        }
+        if (sc > 0 && sc < 1) caja(-8, sc * ph - 2, pw + 16, 4, R);
+      }, { x: px + (1 - e) * -(pw + 60) , y: py + s * (n ? 0 : 0), a: 1 - s, k: 1 });
+      const v = cl((t - t0 - 0.68) / 0.36); if (v > 0 && v < 1 && !borr) [[d[0], 0], [d[1], 1], [d[2], 2]].forEach(([s1, k]) => { const q = en(v, 0, 1), y0 = py + (n ? [48, 70, 156] : [76, 112, 280])[k], x1 = [c1, c2, c3 - 76][k], y1 = qy + rh * (i + 1) + rh * 0.64; con(() => tx(s1, 0, 0, z, { c: R, w: 900 }), { x: mix(px + 14, x1, q), y: mix(y0, y1, q) - Math.sin(q * Math.PI) * 18 }); });
+    });
+    con(() => { const w = n ? 372 : 414; tx("3 listas, 2 para revisar", w, 0, n ? 0.1 : 18, { c: P, w: 800, al: "right" }); }, { x: qx, y: 36, a: n ? 0 : en(t, 6.6, 0.4) });
+  };
+
+  // 3. Bandeja que se reacomoda por urgencia
+  const correos = (t) => {
+    const M = [["Libro del mes", "Club de Lectura", "No pide respuesta", 3], ["Tu cuenta", "Soporte Falso", "Pide tu contraseña", 4], ["Último aviso de tu recibo", "Compañía de Luz", "Vence mañana: $612", 0], ["5 plantas que aguantan todo", "Boletín Jardín", "No pide respuesta", 2], ["Presentación del cliente", "Lucía", "Hoy a las 5 de la tarde", 1]];
+    const x = n ? 14 : 24, w = W - x * 2, h = 52, y0 = (i) => 34 + i * 68, y1 = [42, 100, 188, 246, 334], mv = (i) => en(t, 3.2 + i * 0.12, 0.8);
+    con(() => { tx("Urgente", x, 30, 19, { c: B, w: 900 }); }, { a: en(t, 3.8) }); con(() => tx("Puede esperar", x, 176, 19, { c: P, w: 900 }), { a: en(t, 3.9) }); con(() => tx("Cuidado", x, 322, 19, { c: P, w: 900 }), { a: en(t, 4) });
+    M.forEach(([as, de, tag, d], i) => {
+      const lee = 0.7 + i * 0.46, y = mix(y0(i), y1[d], mv(i)), urg = d < 2, mal = d === 4, e = en(t, i * 0.08, 0.4), visto = en(t, lee, 0.3);
+      con(() => {
+        const c = mv(i) > 0.5 ? (urg ? B : mal ? P : "#cdbfbe") : B; caja(x, 0, w, h, c); if (mv(i) > 0.5 && (urg || mal)) caja(x, 0, 8, h, R);
+        const ix = x + 22; caja(ix, 15, 32, 22, mal && visto > 0.5 ? R : T); linea(visto > 0.5 ? [[ix + 1, 15], [ix + 16, 4], [ix + 31, 15]] : [[ix + 3, 18], [ix + 16, 28], [ix + 29, 18]], visto > 0.5 ? (mal ? R : B) : B, 2.5);
+        tx(as, x + 68, n ? 22 : 24, n ? 15 : 16, { w: 800, max: n ? 290 : 330 }); tx(de, x + 68, n ? 41 : 42, 13, { c: "#6b5a5a" });
+        if (visto > 0) { const z = n ? 12.5 : 14.5; g.font = `800 ${z}px Archivo`; const tw = g.measureText(tag).width + 18; con(() => { caja(-tw, n ? -10 : -13, tw, n ? 21 : 26, urg || mal ? R : T); tx(tag, -tw / 2, 5, z, { c: B, w: 800, al: "center" }); }, { x: x + w - 10, y: n ? 38 : 26, k: pop(t, lee + 0.1) }); }
+        if (visto > 0 && visto < 1) caja(x, 0, w * visto, 3, R);
+      }, { y, a: e, x: (1 - e) * 60 });
+    });
+  };
+
+  // 4. La plática se vuelve minuta
+  const junta = (t) => {
+    const D = [["Marta", "El folleto sale con precios nuevos.", 0], ["Diego", "Yo corrijo los precios para el jueves.", 1], ["Marta", "Rentamos la mesa grande.", 0], ["Sofía", "Pido la cotización antes del 27.", 1], ["Diego", "No sabemos si habrá estacionamiento.", 2]];
+    const O = [["", "Folleto con precios nuevos", ""], ["Diego", "Corregir precios", "jueves"], ["", "Rentar la mesa grande", ""], ["Sofía", "Pedir la cotización", "27 mar"], ["", "¿Habrá estacionamiento?", ""]];
+    const x = n ? 14 : 24, w = n ? 372 : 318, mx = n ? 14 : 378, my = n ? 200 : 22, mw = n ? 372 : 312, mh = n ? 206 : 350, yo = n ? [48, 126, 66, 146, 186] : [80, 190, 112, 228, 312], z = n ? 13.5 : 15.5;
+    const habla = t < 5.4 ? 1 : 0.15, N = n ? 46 : 40; for (let i = 0; i < N; i++) { const a = 3 + 15 * habla * Math.abs(Math.sin(t * 7 + i * 1.7) * Math.sin(i * 0.9 + t * 2.3)); caja(x + 26 + i * ((w - 30) / N), 24 - a, 4, a * 2, i / N < t / 5.6 ? R : "#6b5a5a"); }
+    g.fillStyle = R; g.beginPath(); g.arc(x + 8, 24, 7 + habla * Math.sin(t * 6), 0, 7); g.fill();
+    hoja(mx, my, mw, mh); if (!n) { tx("Minuta", mx + 18, my + 34, 25, { w: 900 }); }
+    [["Acuerdos", n ? 26 : 56], ["Tareas", n ? 104 : 164], ["Pendientes", n ? 164 : 286]].forEach(([s, y]) => { if (n && s === "Pendientes") return tx(s, mx + 14, my + 170, 14, { c: R, w: 900 }); tx(s, mx + (n ? 14 : 18), my + (n ? y : y + 2), n ? 14 : 16, { c: R, w: 900 }); });
+    const y2 = n ? [46, 124, 66, 146, 190] : yo;
+    g.save(); g.beginPath(); g.rect(0, 46, n ? W : 352, n ? 146 : 360); g.clip();
+    const paso = n ? 58 : 62, corre = n ? en(t, 2.4, 0.5) * paso + en(t, 3.4, 0.5) * paso + en(t, 4.4, 0.5) * paso : 0;
+    D.forEach(([q, s], i) => { const t0 = 0.3 + i, e = en(t, t0, 0.35), m = en(t, t0 + 0.4, 0.4), y = 54 + i * (n ? paso : 68) - corre; con(() => { caja(x, 0, w, n ? 50 : 58, "#3a2b2b"); tx(q, x + 12, n ? 19 : 22, 13, { c: P, w: 800 }); g.font = `600 ${z}px Archivo`; const tw = Math.min(w - 24, g.measureText(s).width); caja(x + 9, n ? 25 : 30, (tw + 6) * m, 21, R); tx(s, x + 12, n ? 40 : 46, z, { c: B, max: w - 22 }); }, { y, a: e, x: (1 - e) * -40 }); }); g.restore();
+    O.forEach(([q, s, f], i) => {
+      const v = cl((t - (0.3 + i) - 0.75) / 0.45); if (v <= 0) return; const p = en(v, 0, 1), ys = 54 + i * (n ? paso : 68) - corre + 34;
+      con(() => { let a = 0; if (q) { g.font = "800 12.5px Archivo"; a = g.measureText(q).width + 14; caja(0, -14, a, 20, T); tx(q, 7, 0, 12.5, { c: B, w: 800 }); a += 8; } else { caja(0, -9, 9, 9, T); a = 18; } tx(s, a, 0, z, { c: T, max: mw - a - (f ? 86 : 30) }); if (f) tx(f, mw - (n ? 28 : 36), 0, z, { c: R, w: 800, al: "right" }); }, { x: mix(x + 12, mx + (n ? 14 : 18), p), y: mix(ys, my + y2[i], p) - Math.sin(p * Math.PI) * 20, a: p });
+    });
+  };
+
+  // 5. Cada foto toma su fecha y se ordena
+  const fotos = (t) => {
+    const D = [["foto (3).jpg", "2026-02-14_19-40-11.jpg", "14 feb, 19:40", 2], ["IMG_0012.jpg", "2026-01-05_08-15-30.jpg", "5 ene, 08:15", 0], ["pxl_998.jpg", "2026-03-01_12-05-47.jpg", "1 mar, 12:05", 3], ["DSC00451.jpg", "2026-01-05_08-16-02.jpg", "5 ene, 08:16", 1]];
+    const cw = n ? 178 : 160, ch = n ? 186 : 254, X = (i) => (n ? 14 + (i % 2) * 194 : 22 + i * 172), Y = (i) => (n ? 10 + (i >> 1) * 202 : 66), fh = n ? 124 : 158;
+    const dib = [
+      (w, h) => { caja(0, 0, w, h, "#3b2350"); caja(0, h * 0.35, w, h * 0.3, "#a3476a"); caja(0, h * 0.55, w, h * 0.2, "#f08a5d"); g.fillStyle = "#ffd27a"; g.beginPath(); g.arc(w / 2, h * 0.7, h * 0.18, Math.PI, 0); g.fill(); caja(0, h * 0.7, w, h * 0.3, "#27304f"); for (let i = 0; i < 4; i++) caja(w / 2 - 26 + i * 5, h * (0.75 + i * 0.05), 52 - i * 10, 3, "#ffd27a"); },
+      (w, h) => { caja(0, 0, w, h, "#f3dcc4"); caja(0, h * 0.68, w, h * 0.32, "#b98258"); g.fillStyle = B; g.beginPath(); g.ellipse(w / 2, h * 0.76, 48, 10, 0, 0, 7); g.fill(); caja(w / 2 - 28, h * 0.4, 56, h * 0.33, R); g.strokeStyle = R; g.lineWidth = 7; g.beginPath(); g.arc(w / 2 + 30, h * 0.55, 12, -1.5, 1.5); g.stroke(); [-12, 4].forEach((q) => { g.strokeStyle = "#fff"; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2 + q, h * 0.34); g.quadraticCurveTo(w / 2 + q + 10, h * 0.26, w / 2 + q, h * 0.18 + Math.sin(t * 3 + q) * 3); g.stroke(); }); },
+      (w, h) => { caja(0, 0, w, h, "#bfe0ea"); const m = (a, b, c, k) => { g.fillStyle = k; g.beginPath(); g.moveTo(a, h); g.lineTo(b, c); g.lineTo(b + (b - a) * 1.1, h); g.fill(); }; m(-20, w * 0.35, h * 0.22, "#5f7f93"); m(w * 0.3, w * 0.7, h * 0.36, "#3f5c6e"); g.fillStyle = B; g.beginPath(); g.moveTo(w * 0.35, h * 0.22); g.lineTo(w * 0.24, h * 0.42); g.lineTo(w * 0.35, h * 0.37); g.lineTo(w * 0.46, h * 0.42); g.fill(); caja(0, h * 0.82, w, h * 0.18, "#6f9a5d"); },
+      (w, h) => { caja(0, 0, w, h, "#f7cf6b"); caja(w * 0.2, h * 0.3, w * 0.6, h * 0.7, "#c4574a"); caja(w * 0.28, h * 0.42, w * 0.16, h * 0.18, "#ffe9b8"); caja(w * 0.56, h * 0.42, w * 0.16, h * 0.18, "#ffe9b8"); caja(w * 0.42, h * 0.68, w * 0.16, h * 0.32, "#5b2a2a"); g.fillStyle = "#7c2f2c"; g.beginPath(); g.moveTo(w * 0.14, h * 0.31); g.lineTo(w / 2, h * 0.08); g.lineTo(w * 0.86, h * 0.31); g.fill(); },
+    ];
+    D.forEach(([a, b, f, d], i) => {
+      const t0 = 0.8 + i * 0.85, m = en(t, 4.7, 0.9), e = pop(t, i * 0.1), lee = en(t, t0, 0.35), fl = Math.max(0, 1 - Math.abs(t - t0 - 0.05) / 0.16), q = cl((t - t0 - 0.35) / 0.5);
+      con(() => {
+        hoja(0, 0, cw, ch, B, S); g.save(); g.beginPath(); g.rect(8, 8, cw - 16, fh); g.clip(); g.translate(8, 8); dib[i](cw - 16, fh); caja(0, 0, cw, fh, `rgba(255,255,255,${fl})`); g.restore();
+        if (lee) con(() => { caja(8, 8 + fh - 26, 112, 26, T); tx(f, 17, fh - 0.5, 14, { c: B, w: 800 }); }, { a: lee });
+        const y = fh + (n ? 36 : 40), ab = "0123456789-_"; let s = a; if (q > 0) s = [...b].map((c, k) => (k / b.length < q || c === "." ? c : ab[(Math.floor(t * 30) + k * 5) % 12])).join("");
+        const es = { w: q > 0 ? 800 : 600, c: q >= 1 ? R : T, max: cw - 12 }; if (n || q <= 0) tx(s, 9, y, q > 0 ? 12.2 : 15, es); else { tx(s.slice(0, 10), 9, y - 4, 17, es); tx(s.slice(10), 9, y + 16, 17, es); } if (!n) tx(q > 0 ? "antes: " + a : "¿de cuándo es?", 9, y + (q > 0 ? 40 : 24), 13, { c: "#6b5a5a" });
+      }, { x: mix(X(i), X(d), m) + cw / 2 - cw / 2, y: mix(Y(i), Y(d), m) - Math.sin(m * Math.PI) * (d > i ? 26 : -26), r: Math.sin(i * 5.1 + 1) * 0.045 * (1 - m), k: 0.4 + 0.6 * e, a: cl(e * 2) });
+    });
+    if (!n) con(() => tx("Ordenadas por la fecha en que se tomaron", W / 2, 38, 21, { c: B, w: 800, al: "center" }), { a: en(t, 5.4) });
+  };
+
+  // 6. Una página cambia y llega el aviso
+  const vigila = (t) => {
+    const x = n ? 14 : 60, y = 14, w = W - x * 2, h = n ? 250 : 262, ca = t > 3.05, gira = t > 2.3 && t < 3.05;
+    hoja(x, y, w, h, B, S); caja(x, y, w, 40, "#3a2b2b"); [R, P, B].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(x + 20 + i * 18, y + 20, 5.5, 0, 7); g.fill(); });
+    caja(x + 78, y + 9, w - 130, 22, "#5a4a4a"); tx("taller-barro.example.com", x + 88, y + 25, 13, { c: B, max: w - 150 });
+    con(() => { g.strokeStyle = B; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 8, 0.5, 5.6); g.stroke(); g.fillStyle = B; g.beginPath(); g.moveTo(4, -9); g.lineTo(13, -6); g.lineTo(6, 1); g.fill(); }, { x: x + w - 26, y: y + 20, r: gira ? (t - 2.3) * 14 : 0 });
+    con(() => {
+      const z = n ? 16 : 19, a = x + (n ? 18 : 30); tx("Taller de cerámica", a, y + (n ? 76 : 86), n ? 23 : 30, { w: 900 });
+      [["Costo", "450 pesos", "450 pesos"], ["Próxima fecha", "11 de abril", "25 de abril"], ["Lugares disponibles", "0", "8"]].forEach(([k, v, v2], i) => {
+        const yy = y + (n ? 116 : 134) + i * (n ? 42 : 44), dif = v !== v2 && ca, m = dif ? en(t, 3.5 + (i - 1) * 0.35, 0.35) : 0; caja(a, yy + 14, w - (a - x) * 2, 1, L);
+        const bx = x + w - (n ? 18 : 30); if (m) caja(bx - (n ? 116 : 146) * m, yy - (n ? 19 : 22), (n ? 122 : 152) * m, n ? 28 : 31, R); tx(k, a, yy, z); tx(ca ? v2 : v, bx - 6, yy, z, { al: "right", w: 900, c: m > 0.4 ? B : T });
+      });
+    }, { a: gira ? 0.35 : 1 });
+    const lupa = (p) => { const a = p * 3 * Math.PI, lx = x + w * (0.5 + 0.36 * Math.sin(a)), ly = y + 70 + p * (h - 110); g.strokeStyle = R; g.lineWidth = 6; g.beginPath(); g.arc(lx, ly, 25, 0, 7); g.stroke(); linea([[lx + 18, ly + 18], [lx + 36, ly + 36]], R, 9); };
+    if (t > 0.3 && t < 2.2) lupa(cl((t - 0.3) / 1.9));
+    const rev = t < 2.6 ? "Primera revisión: guardada" : "Segunda revisión"; con(() => tx(rev, x, h + 46, 16, { c: P, w: 700 }), { a: 1 - en(t, 4.2, 0.3) });
+    const e = pop(t, 4.5, 0.55); con(() => { const aw = n ? 372 : 520, ah = n ? 116 : 104; hoja(0, 0, aw, ah, B, R); caja(0, 0, 58, ah, R); con(() => { g.fillStyle = B; g.beginPath(); g.moveTo(-14, 8); g.quadraticCurveTo(-10, 4, -10, -4); g.arc(0, -4, 10, Math.PI, 0); g.quadraticCurveTo(10, 4, 14, 8); g.fill(); g.beginPath(); g.arc(0, 12, 4, 0, 7); g.fill(); }, { x: 29, y: ah / 2, r: Math.sin(t * 22) * 0.3 * Math.max(0, 1 - (t - 4.5) / 1.4), k: 1.25 }); tx("La página cambió", 74, 31, n ? 18 : 21, { w: 900 }); tx("Fecha: antes 11 de abril, ahora 25", 74, n ? 60 : 59, n ? 14.5 : 16.5); tx("Lugares: antes 0, ahora 8", 74, n ? 86 : 84, n ? 14.5 : 16.5); }, { x: n ? 14 : 140, y: mix(H + 20, n ? 290 : 286, e) });
+  };
+
+  // 7. Renglones de venta que caen y forman la gráfica
+  const reporte = (t) => {
+    const V = [870, 736, 714, 525, 640, 1279, 898], Dn = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"], bx = n ? 14 : 300, bw = n ? 372 : 396, base = n ? 372 : 352, alto = n ? 176 : 200, p = (i) => en(t, 1.1 + i * 0.42, 0.7);
+    const sum = V.reduce((a, v, i) => a + v * p(i), 0);
+    if (!n) {
+      hoja(24, 22, 236, 352, B, S); caja(24, 22, 236, 34, "#3a2b2b"); tx("ventas.csv", 38, 45, 15, { c: B, w: 800 });
+      const Q = ["Café de olla,2,30", "Pan de elote,5,45", "Pay de limón,5,60", "Empanada,5,28", "Galletas,2,25", "Café de olla,6,30", "Pan de elote,2,45"]; g.save(); g.beginPath(); g.rect(24, 56, 236, 318); g.clip(); const d = Math.min(t, 4.6) * 74;
+      for (let i = 0; i < 26; i++) { const y = 80 + i * 26 - d; if (y > 40 && y < 390) tx("03-" + String(9 + (i % 7)).padStart(2, "0") + "," + Q[i % 7], 38, y, 14, { c: y < 110 ? R : "#6b5a5a", max: 212 }); } g.restore();
+    }
+    tx("Total de la semana", bx, n ? 26 : 38, n ? 15 : 17, { c: P }); tx(pesos(sum, 0), bx - 2, n ? 78 : 94, n ? 54 : 60, { c: B, w: 900 });
+    con(() => { const s = "+32.8 %"; caja(0, -20, 104, 30, R); linea([[14, 2], [22, -9], [30, 2]], B, 3.5); tx(s, 38, 2, 16, { c: B, w: 900 }); tx("contra la semana pasada", n ? 0 : 0, 28, 13, { c: P }); }, { x: n ? 226 : 540, y: n ? 60 : 76, k: pop(t, 4.6), a: en(t, 4.6, 0.2) });
+    caja(bx, base, bw, 2, "#8a7d7d"); const cw = bw / 7;
+    V.forEach((v, i) => {
+      const h = (v / 1279) * alto * p(i), x = bx + i * cw + 5, w = cw - 10, mejor = i === 5 && t > 4.8; caja(x, base - h, w, h, mejor ? R : B); tx(Dn[i], x + w / 2, base + 21, n ? 13 : 14, { c: B, al: "center" });
+      if (p(i) > 0.9) tx(n ? pesos(v, 0) : pesos(v, 0), x + w / 2, base - h - 7, n ? 12 : 13.5, { c: mejor ? P : "#d8cccc", w: 800, al: "center" });
+      const c = cl((t - 0.8 - i * 0.42) / 0.55); if (c > 0 && c < 1) for (let k = 0; k < 4; k++) { const q = cl(c * 1.5 - k * 0.14); if (q > 0 && q < 1) caja(mix(n ? W / 2 : 250, x, q), mix(n ? 110 : 100, base - 12, q) - Math.sin(q * Math.PI) * 60, 34, 8, k % 2 ? P : R); }
+    });
+    con(() => tx("Mejor día: sábado", bx + 5 * cw + cw / 2, base - alto - (n ? 24 : 26), n ? 13 : 14.5, { c: B, w: 800, al: "center" }), { a: en(t, 5.1) });
+  };
+
+  // 8. Guardar, restaurar y comparar huellas
+  const respaldo = (t) => {
+    const A = ["gastos.csv", "pendientes.txt", "recetas.txt"], cx = [W * 0.165, W * 0.5, W * 0.835], cw = n ? 114 : 196, y = (i) => 92 + i * 92, z = n ? 12 : 15;
+    ["Tu carpeta", "El respaldo", "Restauración"].forEach((s, i) => con(() => tx(s, cx[i], 40, n ? 15 : 20, { c: i === 2 ? P : B, w: 900, al: "center" }), { a: [1, en(t, 0.4), en(t, 3)][i] }));
+    const huella = (i, x, yy, c) => { for (let k = 0; k < 14; k++) { const h = 5 + ((k * 7 + i * 13) * (i + 3)) % 12; caja(x + k * (n ? 6.5 : 9), yy - h, n ? 4 : 5.5, h, c); } };
+    const ficha = (i, x, yy, ok, k = 1, a = 1) => con(() => { caja(-cw / 2, -34, cw, 68, B); if (ok) caja(-cw / 2, -34, 6, 68, R); tx(A[i], -cw / 2 + 13, -11, z, { w: 800, max: cw - 18 }); huella(i, -cw / 2 + 13, 22, ok ? R : T); }, { x, y: yy, k, a });
+    A.forEach((_, i) => { ficha(i, cx[0], y(i), false); const p = en(t, 0.7 + i * 0.4, 0.75); if (p > 0 && p < 1) ficha(i, mix(cx[0], cx[1], p), mix(y(i), 190, p), false, 1 - p * 0.75); });
+    const cierra = en(t, 2.2, 0.6), s = 1 + Math.max(0, ...A.map((_, i) => 1 - Math.abs(t - 1.42 - i * 0.4) / 0.14)) * 0.08;
+    A.forEach((_, i) => { const m = cl((t - 4.5 - i * 0.5) / 0.3); if (m > 0) { g.save(); g.setLineDash([5, 6]); linea([[cx[0] + cw / 2, y(i)], [mix(cx[0] + cw / 2, cx[2] - cw / 2, m), y(i)]], R, 3); g.restore(); } });
+    con(() => { const w = n ? 100 : 150, h = n ? 140 : 180; hoja(-w / 2, -h / 2, w, h, P, R); caja(-9, -h / 2, 18, h, T); for (let k = 0; k < h / 12 - 1; k++) { const ab = k * 12 < h * cierra; caja(ab ? -7 : -9 + (k % 2) * 9, -h / 2 + 4 + k * 12, ab ? 14 : 9, 6, B); } caja(-13, -h / 2 + (h - 26) * cierra, 26, 24, R); tx("ZIP", w / 2 - 6, h / 2 - 10, n ? 15 : 24, { w: 900, al: "right" }); }, { x: cx[1], y: 190, k: pop(t, 0.2) * s });
+    con(() => { const v = Math.round(100 * cl((t - 0.7) / 2)); tx(v + " %", cx[1], n ? 306 : 312, n ? 19 : 24, { c: B, w: 900, al: "center" }); }, { a: en(t, 0.6, 0.3) });
+    A.forEach((_, i) => { const p = en(t, 3.1 + i * 0.3, 0.7), c = 4.5 + i * 0.5, ok = t > c + 0.3; if (p <= 0) return; ficha(i, mix(cx[1], cx[2], p), mix(190, y(i), p), ok, 0.25 + 0.75 * p, p); if (ok) palomita(cx[2] + cw / 2 - (n ? 10 : 4), y(i) - 26, pop(t, c + 0.3) * 1.1, R); });
+    con(() => { tx("Las huellas son iguales: el respaldo sí sirve", 0, 0, n ? 16 : 22, { c: B, w: 900, al: "center" }); }, { x: W / 2, y: n ? 366 : 366, a: en(t, 6.2, 0.4) });
+  };
+
+  // 9. Datos escritos una vez y cotización armada
+  const cotiza = (t) => {
+    const F1 = [["Cliente", "Cafetería Monte Claro"], ["Concepto", "Diseño de menú: 1"], ["Concepto", "Impresión: 40 hojas"], ["Concepto", "Ajustes: 2.5 horas"], ["Descuento", "10 %"]], C = [["Diseño de menú", "1", 1800], ["Impresión en papel grueso", "40", 740], ["Hora de ajustes", "2.5", 750]];
+    const sube = n ? en(t, 3.3, 0.7) : 1, fa = n ? 1 - sube * 0.85 : 1, fx = n ? 34 : 24, fw = n ? 332 : 250;
+    con(() => { F1.forEach(([k, v], i) => { const t0 = 0.2 + i * 0.6, q = cl((t - t0) / 0.5), y = 20 + i * 72, ac = q > 0 && q < 1; tx(k, fx, y + 10, 14, { c: P }); caja(fx, y + 18, fw, 36, B); if (ac) { g.strokeStyle = R; g.lineWidth = 4; g.strokeRect(fx, y + 18, fw, 36); } const s = v.slice(0, Math.ceil(v.length * q)); const w = q ? tx(s, fx + 11, y + 42, 16, { w: 700 }) : 0; if (ac && Math.floor(t * 5) % 2) caja(fx + 14 + w, y + 26, 2, 20, R); }); }, { a: fa });
+    const px = n ? 24 : 318, pw = n ? 352 : 372, py = 14, ph = 372, z = n ? 14 : 15;
+    if (n && sube <= 0) return;
+    con(() => {
+      hoja(px, py, pw, ph); caja(px, py, pw, 62, T); tx("Cotización", px + 18, py + 40, 26, { c: B, w: 900 }); tx("COT-001", px + pw - 18, py + 38, 15, { c: P, al: "right", w: 800 });
+      const b = n ? 3.7 : 0.7, d = n ? 0.3 : 0.6, X = px + 18, E = px + pw - 18;
+      con(() => tx("Para: Cafetería Monte Claro", X, py + 90, z, { w: 700 }), { a: en(t, b, 0.3) });
+      C.forEach(([s, c, v], i) => con(() => { const y = py + 126 + i * 31; tx(s, X, y, z, { max: pw - 158 }); tx(c, E - 92, y, z, { al: "right", c: "#6b5a5a" }); tx(pesos(v), E, y, z, { al: "right", w: 700 }); caja(X, y + 9, pw - 36, 1, L); }, { a: en(t, b + (i + 1) * d, 0.3), x: (1 - en(t, b + (i + 1) * d, 0.4)) * 30 }));
+      const t1 = n ? 5 : 3.5; [["Subtotal", 3290], ["Descuento 10 %", -329], ["Impuesto 16 %", 473.76]].forEach(([s, v], i) => con(() => { const y = py + 226 + i * 24; tx(s, E - 100, y, z, { al: "right", c: "#6b5a5a" }); tx((v < 0 ? "-" : "") + pesos(Math.abs(v)), E, y, z, { al: "right" }); }, { a: en(t, t1 + i * 0.3, 0.3) }));
+      const q = en(t, t1 + 0.95, 0.9); if (q > 0) { caja(px, py + 290, pw * Math.min(1, q * 3), 50, R); tx("Total", X, py + 323, 20, { c: B, w: 800 }); tx(pesos(3434.76 * q), E, py + 324, 27, { c: B, w: 900, al: "right" }); }
+      con(() => tx("Válida hasta el 31 de marzo de 2026", X, py + 361, 13.5, { c: "#6b5a5a" }), { a: en(t, t1 + 1.7, 0.3) });
+      con(() => { caja(-31, -20, 62, 40, R); g.strokeStyle = B; g.lineWidth = 3; g.strokeRect(-31, -20, 62, 40); tx("PDF", 0, 8, 22, { c: B, w: 900, al: "center" }); }, { x: E - 24, y: py + 86, r: 0.1, k: pop(t, t1 + 2.1) * 0.82 });
+    }, { y: n ? (1 - sube) * 420 : 0 });
+  };
+
+  // 10. Borradores que esperan tu visto bueno
+  const responde = (t) => {
+    const D = [["Persona A", "¿Cuánto cuesta el taller?", "¡Hola! El taller de cerámica cuesta 450 pesos e incluye materiales.", 0.2], ["Persona B", "¿A qué hora abren?", "¡Hola! Abrimos de martes a sábado, de 10:00 a 18:00.", 3.9]];
+    const mw = n ? 268 : 260, dx = n ? 74 : 316, dw = n ? 312 : 380, z = n ? 14.5 : 16, clic = 3.35, bh = 32, by = n ? 112 : 126;
+    D.forEach(([q, m, r, t0], i) => {
+      const y = 14 + i * (n ? 200 : 192), e = pop(t, t0, 0.4), d = en(t, t0 + 0.6, 0.35), q1 = cl((t - t0 - 1) / 1.5), ok = i === 0 && t > clic; const dy = n ? 62 : 0, h = n ? 126 : 166;
+      con(() => { caja(0, 0, mw, n ? 52 : 82, "#3a2b2b"); g.fillStyle = "#3a2b2b"; g.beginPath(); g.moveTo(0, n ? 52 : 82); g.lineTo(0, n ? 64 : 98); g.lineTo(18, n ? 52 : 82); g.fill(); tx(q, 14, n ? 20 : 25, 13, { c: P, w: 800 }); parrafo(m, 14, n ? 41 : 49, z, mw - 24, { c: B, w: 700 }); }, { x: n ? 14 : 24, y, k: e, a: cl(e * 2) });
+      if (d > 0) con(() => {
+        const H1 = n ? h - 4 : h; hoja(0, 0, dw, H1, B, ok ? R : S); tx("Borrador", 14, 24, 13, { c: R, w: 900 });
+        if (q1 <= 0) for (let k = 0; k < 3; k++) { g.fillStyle = T; g.beginPath(); g.arc(22 + k * 15, 48 - Math.max(0, Math.sin(t * 9 - k)) * 6, 4.5, 0, 7); g.fill(); }
+        parrafo(r, 14, 47, z, dw - 28, { w: 600 }, Math.floor(r.length * q1));
+        const Y = n ? H1 - 40 : by; con(() => { if (ok) { caja(14, Y, n ? 170 : 190, bh, T); palomita(32, Y + 16, pop(t, clic, 0.4) * 0.85, R); tx("Aprobado por ti", 50, Y + 21.5, 15, { c: B, w: 800 }); } else { const ap = i === 0 && Math.abs(t - clic) < 0.12; caja(14, Y + (ap ? 2 : 0), 96, bh, R); tx("Aprobar", 62, Y + 21.5, 15, { c: B, w: 800, al: "center" }); g.strokeStyle = T; g.lineWidth = 2; g.strokeRect(121, Y + 1, 80, bh - 2); tx("Editar", 161, Y + 21.5, 15, { w: 700, al: "center" }); if (i === 1 && !n) con(() => tx("Espera tu decisión", dw - 14, Y + 21.5, 14, { c: "#6b5a5a", al: "right" }), { a: en(t, 6.7, 0.3) }); } }, { a: q1 >= 1 ? 1 : 0.25 });
+      }, { x: dx + (1 - d) * 40, y: y + dy, a: d });
+    });
+    const c = en(t, 2.6, 0.65); if (c > 0) con(() => cursor(mix(W - 40, dx + 72, c), mix(H - 10, (n ? 14 + 62 + 82 : 14 + by) + 20, c), t > clic - 0.1 && t < clic + 0.1 ? 0.85 : 1), { a: 1 - en(t, 3.9, 0.3) });
+  };
+
+  const D = [orden, facturas, correos, junta, fotos, vigila, reporte, respaldo, cotiza, responde];
+  return { dura: 7.6, alto: 410, dibuja: (i, t, ctx, ancho) => { g = ctx; W = ancho; H = 410; n = ancho < 500; D[i](t); } };
+})();
+</script>
 <script>
 {
   const $ = (i) => document.getElementById(i), quieto = matchMedia("(prefers-reduced-motion:reduce)");
@@ -251,44 +490,44 @@ if (typeof module !== "undefined") module.exports = { C, IA, hojas, escenaSVG, i
   cuenta();
 
 
-  // --- Automatizaciones: [nombre, qué hace, antes, después]
+  // --- Automatizaciones: [nombre, qué hace, pasos, segundo en que empieza cada paso]. Las escenas están en escenas.js
   const A = [
-    ["Ordenar descargas", "Acomoda los archivos sueltos por tipo y mes. Primero te enseña el plan, y se puede deshacer.", ["contrato final (3).pdf", "IMG_8841.png", "ventas_ok_ahora si.xlsx", "instalador.exe"], ["Documentos / 2026-01 / contrato", "Imágenes / 2026-01 / IMG_8841", "Hojas de cálculo / 2026-02 / ventas", "Programas / 2026-02 / instalador"]],
-    ["Facturas a Excel", "Lee tus facturas en PDF y arma la tabla. Lo que no puede leer con seguridad lo marca en rojo para que lo revises.", ["factura_001.pdf", "recibo luz.pdf", "scan0007.pdf", "FACT-22.pdf"], ["05/01 | Papelería | $480.00", "09/01 | Luz | $1,250.00", "12/01 | Transporte | $900.00", "Sin total legible | REVISAR"]],
-    ["Resumir correos", "Resume los correos que tú exportas y separa lo urgente. No entra a tu buzón, no responde y no borra.", ["RE: RE: RE: Pago", "Boletín semanal", "¿Pudiste ver esto?", "Aviso importante"], ["Urgente: el pago vence mañana", "Urgente: confirmar la junta", "Puede esperar: boletín", "Sospechoso: no abrir el enlace"]],
-    ["Minutas de junta", "Convierte la transcripción de una junta en acuerdos y tareas con responsable.", ["«eh, bueno, entonces…»", "«yo lo veo, creo»", "«¿para cuándo era?»", "«luego lo platicamos»"], ["Resumen: apertura del local", "Acuerdo: abrir el día 15", "Tarea: Ana pide el letrero", "Pendiente: definir horario"]],
-    ["Renombrar fotos", "Cada foto toma como nombre la fecha y hora en que se tomó. Primero simula y después se puede deshacer.", ["IMG_0012.jpg", "DSC00451.jpg", "foto (3).jpg", "pxl_998.jpg"], ["2026-01-05_08-15-30.jpg", "2026-01-05_08-16-02.jpg", "2026-02-14_19-40-11.jpg", "2026-03-01_12-05-47.jpg"]],
-    ["Vigilar páginas web", "Compara una página pública contra la última revisión y te dice qué cambió.", ["¿Ya cambió el precio?", "¿Ya salió la fecha?", "Abrir la página otra vez", "Volver a revisar mañana"], ["Precio: antes $900, ahora $750", "Fecha: nueva, 20 de marzo", "Las demás líneas siguen igual", "Revisión guardada"]],
-    ["Reporte semanal", "Convierte tu archivo de ventas en un reporte con total, gráficas y comparación con la semana anterior.", ["ventas.csv, 340 renglones", "Sumar a mano", "Hacer la gráfica", "Comparar con la otra semana"], ["Total de la semana, ya sumado", "Lo que más se vendió", "Lo que va bajando", "Gráficas y conclusiones listas"]],
-    ["Respaldo seguro", "Guarda tu carpeta en un ZIP y ensaya la restauración para comprobar que el respaldo sirve.", ["Copia de copia/", "respaldo viejo.zip", "¿USB azul o negra?", "Espero que abra"], ["Carpeta guardada en un ZIP", "Cada archivo, con su huella", "Restauración ensayada", "El respaldo sí sirve"]],
-    ["Cotizaciones", "Escribes los datos una vez y sale la cotización en PDF, con descuento, impuesto, total y vigencia.", ["Copiar la del mes pasado", "Cambiar el nombre", "Sacar el IVA aparte", "¿Hasta cuándo es válida?"], ["Cliente y conceptos en su lugar", "Descuento e impuesto calculados", "Vigencia incluida", "PDF listo para enviar"]],
-    ["Responder clientes", "Redacta el borrador de cada respuesta y espera a que tú la apruebes. No envía nada por su cuenta.", ["«¿Precio?»", "«¿Abren sábados?»", "«Info por favor»", "«¿Hacen envíos?»"], ["Borrador con el precio", "Borrador con el horario", "Borrador con la información", "Tú apruebas cada uno"]],
+    ["Ordenar descargas", "Acomoda los archivos sueltos por tipo y mes. Primero te enseña el plan, y se puede deshacer.", ["Reconoce cada archivo", "Lo lleva a su carpeta", "Todo en su lugar"], [0.2, 2.3, 5.9]],
+    ["Facturas a Excel", "Lee tus facturas en PDF y arma la tabla. Lo que no puede leer con seguridad lo marca en rojo para que lo revises.", ["Lee cada factura", "Llena la tabla", "Marca lo dudoso"], [0.2, 1, 4.6]],
+    ["Resumir correos", "Resume los correos que tú exportas y separa lo urgente. No entra a tu buzón, no responde y no borra.", ["Lee cada correo", "Detecta fechas y trampas", "Separa lo urgente"], [0.2, 1.6, 3.3]],
+    ["Minutas de junta", "Convierte la transcripción de una junta en acuerdos y tareas con responsable.", ["Lee la transcripción", "Marca lo importante", "Arma la minuta"], [0.2, 0.7, 1.2]],
+    ["Renombrar fotos", "Cada foto toma como nombre la fecha y hora en que se tomó. Primero simula y después se puede deshacer.", ["Busca la fecha de la foto", "Cambia el nombre", "Las deja en orden"], [0.2, 1.1, 4.7]],
+    ["Vigilar páginas web", "Compara una página pública contra la última revisión y te dice qué cambió.", ["Guarda cómo está hoy", "La vuelve a revisar", "Te dice qué cambió"], [0.2, 2.3, 4.5]],
+    ["Reporte semanal", "Convierte tu archivo de ventas en un reporte con total, gráficas y comparación con la semana anterior.", ["Lee tus ventas", "Suma y grafica", "Compara las semanas"], [0.2, 1.1, 4.6]],
+    ["Respaldo seguro", "Guarda tu carpeta en un ZIP y ensaya la restauración para comprobar que el respaldo sirve.", ["Guarda tus archivos", "Ensaya la restauración", "Compara las huellas"], [0.2, 3, 4.5]],
+    ["Cotizaciones", "Escribes los datos una vez y sale la cotización en PDF, con descuento, impuesto, total y vigencia.", ["Escribes los datos", "Calcula todo", "Sale el PDF"], [0.2, 3.5, 5.6]],
+    ["Responder clientes", "Redacta el borrador de cada respuesta y espera a que tú la apruebes. No envía nada por su cuenta.", ["Lee la pregunta", "Escribe el borrador", "Tú decides"], [0.2, 1.2, 2.7]],
   ];
-  let actual = 0, espera = 0, turno = 0, solo = !quieto.matches, enMesa = false, vuelta1 = 0;
-  const S = "abcdefghjkmnpqrstuvxyz0123456789";
-  const descifra = (e, fin, tarda) => {
-    if (quieto.matches) { e.textContent = fin; return; }
-    const v = vuelta1, t0 = performance.now() + tarda, L = [...fin];
-    const f = (n) => { if (v !== vuelta1) return; const q = Math.max(0, (n - t0) / 620); e.textContent = L.map((c, i) => (i / L.length < q || /[^\p{L}\d]/u.test(c) ? c : S[(Math.random() * S.length) | 0])).join(""); if (q < 1) requestAnimationFrame(f); else e.textContent = fin; };
-    requestAnimationFrame(f);
+  // solo: pasa a la siguiente por su cuenta; quieta: congelada con Pausar
+  let actual = 0, solo = !quieto.matches, quieta = false, enMesa = false, seg = 0, ant1 = 0, pasoV = -1;
+  const ce = $("escena"), ge = ce.getContext("2d"), FIN = ESCENAS.dura, SIG = FIN + 2;
+  const dibuja = () => {
+    const w = ce.clientWidth; if (!w) return; const W1 = w < 520 ? 400 : 720, d = Math.min(devicePixelRatio || 1, 2), k = (w * d) / W1, a = Math.round(w * d), b = Math.round(ESCENAS.alto * k);
+    if (ce.width !== a || ce.height !== b) { ce.width = a; ce.height = b; ce.style.aspectRatio = `${W1}/${ESCENAS.alto}`; }
+    ge.setTransform(k, 0, 0, k, 0, 0); ge.clearRect(0, 0, W1, ESCENAS.alto); ESCENAS.dibuja(actual, Math.min(seg, FIN), ge, W1);
+    const v = A[actual][3].filter((x) => seg >= x).length; if (v !== pasoV) { pasoV = v; [...$("pasos").children].forEach((e, i) => e.classList.toggle("ya", i < v)); }
+    $("lista").children[actual].style.setProperty("--q", solo ? Math.min(1, seg / SIG) : 0);
   };
-  const programa = () => { clearTimeout(turno); document.querySelector(".auto").classList.toggle("sigue", solo && enMesa); if (solo && enMesa) turno = setTimeout(() => muestra((actual + 1) % A.length), 5500); $("pausa").textContent = solo ? "Pausar" : "Seguir solo"; };
-  const pon = (L) => { $("hojas").innerHTML = ""; for (const t of L) { const d = document.createElement("div"); d.textContent = t; $("hojas").append(d); } };
-  const muestra = (n) => {
-    actual = n; vuelta1++; const [t, x, a, b] = A[n]; clearTimeout(espera);
+  const boton = () => ($("pausa").textContent = quieta ? "Seguir" : solo ? "Pausar" : seg < FIN ? "Pausar" : "Ver todas");
+  const muestra = (i) => {
+    actual = i; seg = quieto.matches ? FIN : 0; quieta = false; pasoV = -1; const [t, x, p] = A[i];
     $("aTit").parentElement.setAttribute("aria-live", solo ? "off" : "polite");
-    [...$("lista").children].forEach((e, i) => e.setAttribute("aria-pressed", i === n));
-    $("aTit").textContent = t; $("aTxt").textContent = x;
-    const listo = () => { $("fase").textContent = "Después: listo"; $("hojas").classList.remove("lio"); [...$("hojas").children].forEach((e, i) => descifra(e, b[i], i * 90)); };
-    pon(a); $("hojas").classList.add("lio"); $("fase").textContent = "Antes: a mano";
-    if (quieto.matches) listo(); else espera = setTimeout(listo, 1500);
-    programa();
+    [...$("lista").children].forEach((e, j) => { e.setAttribute("aria-pressed", j === i); e.style.setProperty("--q", 0); });
+    $("aTit").textContent = t; $("aTxt").textContent = x; ce.setAttribute("aria-label", `Demostración de ${t}: ${p.join(", ")}`);
+    $("pasos").innerHTML = ""; for (const s of p) { const e = document.createElement("li"); e.textContent = s; $("pasos").append(e); } boton(); dibuja();
   };
-  A.forEach(([t], i) => { const b = document.createElement("button"); b.textContent = t; b.addEventListener("click", () => { solo = false; muestra(i); }); $("lista").append(b); });
+  A.forEach(([t], i) => { const b = document.createElement("button"); b.textContent = t; b.addEventListener("click", () => { solo = false; muestra(i); const c = ce.getBoundingClientRect(); if (c.top < 70 || c.top > innerHeight * 0.6) ce.scrollIntoView({ block: "center", behavior: quieto.matches ? "auto" : "smooth" }); }); $("lista").append(b); });
   $("otra").addEventListener("click", () => { solo = false; muestra(actual); });
-  $("pausa").hidden = quieto.matches; $("pausa").addEventListener("click", () => { solo = !solo; if (solo) muestra((actual + 1) % A.length); else programa(); });
+  $("pausa").hidden = quieto.matches; $("pausa").addEventListener("click", () => { if (quieta) quieta = false; else if (!solo && seg >= FIN) { solo = true; muestra((actual + 1) % A.length); } else quieta = true; boton(); });
   muestra(0);
-  const llega = new IntersectionObserver((x) => { const antes1 = enMesa; enMesa = x[0].isIntersecting; if (enMesa && !antes1 && solo) muestra(actual); else programa(); }, { threshold: 0.4 }); llega.observe($("hojas"));
+  const corre = (t) => { const dt = Math.min(0.05, (t - ant1) / 1000); ant1 = t; if (enMesa && !quieta && !quieto.matches && (solo || seg < FIN)) { seg += dt; if (solo && seg >= SIG) muestra((actual + 1) % A.length); else dibuja(); if (!solo && seg >= FIN) boton(); } requestAnimationFrame(corre); };
+  requestAnimationFrame(corre); document.fonts?.ready.then(dibuja); new ResizeObserver(dibuja).observe(ce);
+  new IntersectionObserver((x) => (enMesa = x[0].isIntersecting), { threshold: 0.35 }).observe(ce);
 
   $("copiar").addEventListener("click", async (e) => { const b = e.currentTarget; let ok = false; try { await navigator.clipboard.writeText("5566404740"); ok = true; } catch { const t = document.createElement("textarea"); t.value = "5566404740"; t.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(t); t.select(); try { ok = document.execCommand("copy"); } catch {} t.remove(); } b.textContent = ok ? "Copiado" : "55 6640 4740"; setTimeout(() => (b.textContent = "Copiar teléfono"), 1800); });
 
